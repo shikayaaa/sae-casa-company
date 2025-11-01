@@ -1,0 +1,353 @@
+/* Settings Page Styles - Matching SAE CASA CO. Design */
+
+/* Main Layout */
+.settings-container {
+    background: #f5f5f5;
+    min-height: 100vh;
+    padding: 0;
+}
+
+.settings-header {
+    background: white;
+    padding: 2rem 3rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.settings-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #2c2c2c;
+    margin: 0 0 0.25rem 0;
+}
+
+.settings-subtitle {
+    font-size: 0.875rem;
+    color: #757575;
+    margin: 0;
+    font-weight: 400;
+}
+
+.settings-content {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 2rem;
+    padding: 2rem 3rem;
+    max-width: 1600px;
+}
+
+/* Card Styles */
+.settings-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    padding: 0;
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #f0f0f0;
+    background: #fafafa;
+}
+
+.card-header .icon {
+    color: #17a2b8;
+    width: 20px;
+    height: 20px;
+}
+
+.card-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #2c2c2c;
+    margin: 0;
+}
+
+/* Form Styles */
+form {
+    padding: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.75rem;
+}
+
+.form-group:last-of-type {
+    margin-bottom: 2rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #2c2c2c;
+    margin-bottom: 0.625rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 0.9375rem;
+    color: #2c2c2c;
+    background: white;
+    transition: all 0.2s;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #17a2b8;
+    box-shadow: 0 0 0 3px rgba(23, 162, 184, 0.1);
+}
+
+.form-input::placeholder {
+    color: #bdbdbd;
+}
+
+/* Button Styles */
+.btn-save {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.875rem 1.5rem;
+    background: #17a2b8;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.btn-save:hover {
+    background: #138496;
+}
+
+.btn-save:active {
+    background: #0f6674;
+}
+
+.btn-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* Security Section */
+.security-info {
+    color: #757575;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin: 0;
+    padding: 2rem;
+    padding-bottom: 1.5rem;
+}
+
+.btn-signout {
+    display: block;
+    width: calc(100% - 4rem);
+    margin: 0 2rem 2rem 2rem;
+    padding: 0.875rem 1.5rem;
+    background: white;
+    color: #2c2c2c;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.btn-signout:hover {
+    background: #f5f5f5;
+    border-color: #d0d0d0;
+}
+
+/* Notifications Section */
+.settings-sidebar .settings-card form {
+    padding: 0;
+}
+
+.notification-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-info {
+    flex: 1;
+}
+
+.notification-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #2c2c2c;
+    margin: 0 0 0.25rem 0;
+}
+
+.notification-desc {
+    font-size: 0.8125rem;
+    color: #757575;
+    margin: 0;
+}
+
+/* Toggle Switch - Exact Match */
+.toggle {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #9e9e9e;
+    transition: 0.3s;
+    border-radius: 24px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+.toggle input:checked + .toggle-slider {
+    background-color: #616161;
+}
+
+.toggle input:checked + .toggle-slider:before {
+    transform: translateX(20px);
+}
+
+.btn-save-notifications {
+    display: none;
+}
+
+/* Company Info Box */
+.company-info {
+    background: #17a2b8;
+    color: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.company-name {
+    font-size: 1.375rem;
+    font-weight: 700;
+    margin: 0 0 0.375rem 0;
+    letter-spacing: 0.5px;
+}
+
+.company-tagline {
+    font-size: 0.9375rem;
+    margin: 0 0 2rem 0;
+    opacity: 0.95;
+    font-weight: 400;
+}
+
+.company-version {
+    font-size: 0.8125rem;
+    margin: 0 0 0.375rem 0;
+    opacity: 0.9;
+}
+
+.company-copyright {
+    font-size: 0.8125rem;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .settings-content {
+        grid-template-columns: 1fr 380px;
+        gap: 1.5rem;
+        padding: 1.5rem 2rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .settings-content {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+    }
+
+    .settings-header {
+        padding: 1.5rem 2rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .settings-header {
+        padding: 1.25rem 1rem;
+    }
+
+    .settings-title {
+        font-size: 1.5rem;
+    }
+
+    .settings-content {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .card-header {
+        padding: 1.25rem 1.5rem;
+    }
+
+    form {
+        padding: 1.5rem;
+    }
+
+    .security-info {
+        padding: 1.5rem;
+    }
+
+    .btn-signout {
+        width: calc(100% - 3rem);
+        margin: 0 1.5rem 1.5rem 1.5rem;
+    }
+
+    .notification-item {
+        padding: 1.25rem 1.5rem;
+        flex-direction: row;
+    }
+}

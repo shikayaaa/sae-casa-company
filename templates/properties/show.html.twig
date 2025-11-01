@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Property Details{% endblock %}
+
+{% block body %}
+<div class="max-w-4xl mx-auto px-6 py-10">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-8">
+        <h1 class="text-3xl font-bold text-gray-800">Property Details</h1>
+        <div class="flex gap-2">
+            <a href="{{ path('app_properties_edit', {'id': property.id}) }}" 
+               class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition">
+                ✏️ Edit
+            </a>
+            <a href="{{ path('app_properties_index') }}" 
+               class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition">
+                ← Back
+            </a>
+        </div>
+    </div>
+
+    <!-- Property Info Card -->
+    <div class="bg-white border border-gray-200 shadow-sm rounded-2xl overflow-hidden">
+        <div class="p-6 space-y-5">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-semibold text-gray-800">{{ property.title }}</h2>
+                <span class="px-3 py-1 text-sm font-medium rounded-full 
+                    {% if property.status == 'Available' %}
+                        bg-green-100 text-green-700
+                    {% else %}
+                        bg-red-100 text-red-700
+                    {% endif %}
+                ">
+                    {{ property.status }}
+                </span>
+            </div>
+
+            <p class="text-gray-600 text-sm leading-relaxed">{{ property.description }}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                <div>
+                    <p class="text-gray-500 text-xs uppercase mb-1">Price</p>
+                    <p class="text-gray-800 font-semibold text-lg">₱{{ property.price }}</p>
+                </div>
+                <div>
+                    <p class="text-gray-500 text-xs uppercase mb-1">Location</p>
+                    <p class="text-gray-800 font-medium">{{ property.location }}</p>
+                </div>
+                <div>
+                    <p class="text-gray-500 text-xs uppercase mb-1">Created At</p>
+                    <p class="text-gray-700 text-sm">
+                        {{ property.createdAt ? property.createdAt|date('Y-m-d H:i:s') : '—' }}
+                    </p>
+                </div>
+                <div>
+                    <p class="text-gray-500 text-xs uppercase mb-1">Updated At</p>
+                    <p class="text-gray-700 text-sm">
+                        {{ property.updatedAt ? property.updatedAt|date('Y-m-d H:i:s') : '—' }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Button -->
+    <div class="mt-6">
+        {{ include('properties/_delete_form.html.twig', {
+            attr: { class: 'inline-block' }
+        }) }}
+    </div>
+</div>
+{% endblock %}
